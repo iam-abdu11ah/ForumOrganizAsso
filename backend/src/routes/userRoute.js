@@ -4,6 +4,7 @@ const User = require("../entities/User.js");
 const path = require("path");
 const fs = require("fs").promises;
 const Message = require("../entities/Message.js");
+const blockDemo = require("../middleware/blockDemo.js");
 
 
 const userRoute = express.Router();
@@ -57,6 +58,7 @@ userRoute.post('/login', async (req, res) => {
                         req.session.isMember = userObj.isMember;
                         req.session.lastName = userObj.lastName;
                         req.session.firstName = userObj.firstName;
+                        req.session.isDemo = !!userObj.isDemo;
                         req.session.save((err) => {
                             if (err) {
                                 res.status(500).json({
@@ -74,6 +76,7 @@ userRoute.post('/login', async (req, res) => {
                                 lastName: userObj.lastName,
                                 isAdmin: userObj.isAdmin,
                                 isMember: userObj.isMember,
+                                isDemo: !!userObj.isDemo,
                                 avatarUrl: userObj.avatarUrl
                             });
                         });
@@ -135,6 +138,7 @@ userRoute.get("/me", async (req, res) => {
                 lastName: userObj.lastName,
                 isAdmin: userObj.isAdmin,
                 isMember: userObj.isMember,
+                isDemo: !!userObj.isDemo,
                 avatarUrl: userObj.avatarUrl
             }
         });
@@ -309,7 +313,7 @@ userRoute.get('/getUserList/:displayMember', async (req, res) => {
 
 });
 
-userRoute.delete("/delete/:userId", async (req, res) => {
+userRoute.delete("/delete/:userId", blockDemo, async (req, res) => {
 
     const user = new User();
 
@@ -359,7 +363,7 @@ userRoute.delete("/delete/:userId", async (req, res) => {
 
 });
 
-userRoute.patch("/setMember/:userId", async (req, res) => {
+userRoute.patch("/setMember/:userId", blockDemo, async (req, res) => {
 
     const user = new User();
 
@@ -410,7 +414,7 @@ userRoute.patch("/setMember/:userId", async (req, res) => {
 
 });
 
-userRoute.patch("/setAdmin/:userId", async (req, res) => {
+userRoute.patch("/setAdmin/:userId", blockDemo, async (req, res) => {
 
     const user = new User();
 
@@ -493,7 +497,7 @@ userRoute.post("/logout", async (req, res) => {
 });
 
 //requete pour modifier le profile d'un user
-userRoute.put('/:userId', async (req, res) => {
+userRoute.put('/:userId', blockDemo, async (req, res) => {
 
     const user = new User();
 
@@ -564,7 +568,7 @@ const upload = multer({ storage });
 
 
 // POST /user/:userId/avatar
-userRoute.post("/:userId/avatar", upload.single("avatar"), async (req, res) => {
+userRoute.post("/:userId/avatar", blockDemo, upload.single("avatar"), async (req, res) => {
     const user = new User();
 
     try {

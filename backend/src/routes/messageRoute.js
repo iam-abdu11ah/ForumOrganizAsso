@@ -3,6 +3,7 @@ const express = require("express");
 
 const Message = require("../entities/Message.js");
 const User = require("../entities/User.js");
+const blockDemo = require("../middleware/blockDemo.js");
 const { ObjectId } = require("mongodb");
 
 const messageRoute = express.Router();
@@ -176,11 +177,16 @@ messageRoute.delete("/delete/:id", async (req, res) => {
             return;
         }
 
-        // verification que l'utilisateur est admin ou que le message est supprimer par l'auteur
-        if ((!req.session.isAdmin) && (!req.session.id === messageObj.author)) {
-            res.status(401).json({
+        // verification que le message est supprimé par son auteur, ou par un admin
+        // (le compte de démo, bien qu'admin, ne peut supprimer que ses propres messages)
+        const isAuthor = messageObj.authorId.toString() === req.session.userid.toString();
+        const canModerate = req.session.isAdmin && !req.session.isDemo;
+        if (!isAuthor && !canModerate) {
+            res.status(403).json({
                 status: 403,
-                message: "Permission non accordée"
+                message: req.session.isDemo
+                    ? "The demo account can only delete its own messages."
+                    : "Permission non accordée"
             });
             return;
         }
@@ -288,7 +294,7 @@ messageRoute.get("/getMessageList", async (req, res) => {
 });
 
 //modifier les nom et prénom de l'auteur du message apès la modification de son profile
-messageRoute.put("/:userId", async (req, res) => {
+messageRoute.put("/:userId", blockDemo, async (req, res) => {
     const message = new Message();
 
     try {
