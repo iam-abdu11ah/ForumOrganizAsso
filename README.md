@@ -2,6 +2,14 @@
 
 Ce projet fait partie du cours **Technologie du Web** et utilise **HTML, CSS, React, Express et MongoDB** pour développer une application web interactive.
 
+## Démo en ligne
+
+👉 **https://organiz-asso.vercel.app**: cliquez sur **« Log in as demo »** sur la page de connexion (login `demo`, mot de passe `demo`).
+
+Le compte de démo est administrateur : il peut consulter les deux forums, poster, commenter et liker. Les actions sur les comptes (validation, rôles, suppression, modification du profil) sont désactivées. Le serveur gratuit se met en veille, la première connexion peut prendre environ une minute.
+
+Pour créer ou réinitialiser ce compte : `cd backend && npm run create-demo` (nécessite `MONGO_URI` dans `backend/.env`).
+
 ---
 
 ## Installation et Exécution

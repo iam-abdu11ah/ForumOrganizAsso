@@ -66,8 +66,8 @@ function Message({msgId, setUpdateList, updateList}){
               .then(() => {
                     setUpdateList(updateList + 1);
                 })
-              .catch(() => {
-                setErrorMsg("Erreur lors de la suppression.");
+              .catch(error => {
+                setErrorMsg(getErrorMessage(error));
               });
           }
     }

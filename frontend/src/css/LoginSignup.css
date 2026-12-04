@@ -175,3 +175,50 @@
   opacity: 0.6;
   cursor: wait;
 }
+
+/* encadré du compte de démo (page de connexion) */
+.user_form .demoBox {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed #0055ff;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.user_form .demoBox p {
+  margin: 4px 0;
+}
+
+.user_form .demoTitle {
+  font-weight: 600;
+  color: #092a19;
+}
+
+.user_form .demoBox code {
+  background-color: #f9f9f9;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.user_form .demoButton {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  background-color: white;
+  color: #0055ff;
+  border: 1px solid #0055ff;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.user_form .demoButton:hover {
+  background-color: #0055ff;
+  color: white;
+  text-decoration: none;
+}
+
+.user_form .demoButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

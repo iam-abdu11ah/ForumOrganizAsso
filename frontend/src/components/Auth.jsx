@@ -5,6 +5,11 @@ import { useUser } from "../context/userContext.jsx";
 import ServerWaking from "./ServerWaking.jsx";
 import "../css/LoginSignup.css";
 
+// compte de démonstration public (créé avec `npm run create-demo` dans backend) :
+// permet à un visiteur (recruteur...) de découvrir le site sans attendre la validation d'un compte
+const DEMO_LOGIN = "demo";
+const DEMO_PASSWORD = "demo";
+
 
 // page de connexion (/login) ou d'inscription (/signup) selon mode
 // une fois connecté, ces routes redirigent vers le forum
@@ -47,6 +52,13 @@ export default function Auth({ mode }){ // "login" or "signup"
         const body = (mode === "login") ? 
             {login, password} : {firstName, lastName, login, password};
 
+        send(body);
+    }
+
+    // connexion directe avec le compte de démo, sans remplir le formulaire
+    const loginAsDemo = () => send({ login: DEMO_LOGIN, password: DEMO_PASSWORD });
+
+    const send = (body) => {
         const endpoint = (mode === "login") ? "/user/login" : "/user/newUser";
         setErrorMsg("");
         setSubmitting(true);
@@ -61,6 +73,7 @@ export default function Auth({ mode }){ // "login" or "signup"
                     lastName : res.data.lastName, 
                     isAdmin : res.data.isAdmin,
                     isMember : res.data.isMember,
+                    isDemo : res.data.isDemo,
                     avatarUrl : res.data.avatarUrl
                 })
             } else if (res.status == 200 && mode === "signup"){
@@ -148,6 +161,16 @@ export default function Auth({ mode }){ // "login" or "signup"
                 {/* désactivé pendant la requête pour éviter les doubles envois */}
                 <input type="submit" value={mode === "login" ? "Login" : "Signup"} className="submitButton" disabled={submitting}/>
             </form>
+            {mode === "login" && (
+                <div className="demoBox">
+                    <p className="demoTitle">Just visiting? Try the demo account</p>
+                    <p>Login: <code>{DEMO_LOGIN}</code> · Password: <code>{DEMO_PASSWORD}</code></p>
+                    <button type="button" className="demoButton" onClick={loginAsDemo} disabled={submitting}>
+                        Log in as demo
+                    </button>
+                </div>
+            )}
+
             {submitting && <ServerWaking compact />}
             {errorMsg == "" ? <><br/></> : <p className='errorMsg'>{errorMsg}</p>}
             {successMsg == "" ? <><br/></> : <p className='successMsg'>{successMsg}</p>}
