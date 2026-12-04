@@ -28,8 +28,9 @@ body {
 }
 /* bandeau affiché quand on est connecté avec le compte de démo */
 .demoBanner {
-  margin: 0;
+  margin: 0 0 16px;
   padding: 8px 16px;
+  border-radius: 8px;
   background-color: #fff4c2;
   color: #5c4a00;
   text-align: center;

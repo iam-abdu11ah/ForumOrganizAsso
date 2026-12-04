@@ -17,6 +17,8 @@
   gap: 16px;
   overflow-x: hidden;
   height: 47px;
+
+  transition: transform 0.25s ease;
 }
 
 /* Zones internes */
@@ -205,6 +207,11 @@ button {
 
     .header .toolbarZone {
     gap: 5px;
+  }
+
+  /* caché en défilant vers le bas (classe ajoutée par Header.jsx) ; -40px en plus pour cacher aussi l'ombre */
+  .header.hidden {
+    transform: translateY(calc(-100% - 40px));
   }
 }
 

@@ -1,7 +1,7 @@
 import SearchMsg from "./SearchMsg";
 import LogoutButton from "./LogoutButton";
 import {useUser} from "../context/userContext";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import "../css/Header.css";
 import "../css/SearchMsg.css";
@@ -25,6 +25,28 @@ function Header(){
     const navigate = useNavigate();
     const location = useLocation();
 
+    // petit écran : le header se cache quand on descend et réapparaît dès qu'on remonte (voir .header.hidden dans Header.css)
+    const [hidden, setHidden] = useState(false);
+    const lastScroll = useRef(0);
+
+    useEffect(() => {
+        // html et body ont overflow-x: hidden, donc selon le navigateur c'est la fenêtre ou body qui défile :
+        // on écoute en phase de capture et on lit la position des deux
+        const onScroll = (e) => {
+            const t = e.target;
+            if (t !== document && t !== document.documentElement && t !== document.body) return; // défilement d'un élément interne
+            const pos = Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop);
+            const delta = pos - lastScroll.current;
+            if (pos < 80) setHidden(false);          // près du haut de la page : toujours visible
+            else if (delta > 10) setHidden(true);    // on descend
+            else if (delta < -10) setHidden(false);  // on remonte
+            else return;                             // petit mouvement : on garde la référence
+            lastScroll.current = pos;
+        };
+        document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+        return () => document.removeEventListener("scroll", onScroll, { capture: true });
+    }, []);
+
     // ferme la recherche et enlève les filtres de l'URL (on reste sur la même page) : tous les messages réapparaissent
     const closeSearch = () => {
         setToggleSearch(false);
@@ -32,7 +54,7 @@ function Header(){
     };
 
     return (
-    <div className={"header" + (toggleSearch ? " searching" : "")}>
+    <div className={"header" + (toggleSearch ? " searching" : "") + (hidden && !toggleSearch ? " hidden" : "")}>
 
         <div className="logoZone">
             <img className="logo" src={logoOrganizasso} alt="logo" />
