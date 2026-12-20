@@ -96,7 +96,8 @@ function Message({msgId, setUpdateList, updateList}){
                     </div>
                     <p className="msgDate">{new Date(date).toLocaleString()}</p>
                 </div>
-                <p className="msgContent">{messageContent}</p>
+                {/* <p className="msgContent">{messageContent.split('\n').map((line)=> <span>{line}<br/></span>)}</p> */}
+                <p className="msgContent" style={{ whiteSpace: 'pre-wrap' }}>{messageContent}</p> {/* 'pre-wrap' : permet de conserver les multiples sauts de ligne; 'pre-line'-> un saut de ligne  */}
 
                 <LikeButton msgId={msgId}/>
 
