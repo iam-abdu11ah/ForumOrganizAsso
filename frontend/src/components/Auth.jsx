@@ -165,9 +165,6 @@ export default function Auth({ mode }){ // "login" or "signup"
                 <div className="demoBox">
                     <p className="demoTitle">Just visiting? Try the demo account</p>
                     <p>Login: <code>{DEMO_LOGIN}</code> · Password: <code>{DEMO_PASSWORD}</code></p>
-                    <button type="button" className="demoButton" onClick={loginAsDemo} disabled={submitting}>
-                        Log in as demo
-                    </button>
                 </div>
             )}
 
