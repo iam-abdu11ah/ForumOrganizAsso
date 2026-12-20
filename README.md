@@ -2,7 +2,7 @@
 
 Ce projet fait partie du cours **Technologie du Web** et utilise **HTML, CSS, React, Express et MongoDB** pour développer une application web interactive.
 
-## Démo
+ ## Démo (prend quelques secondes à charger)
 ![OrganizAsso demo](demo-video.gif)
 
 
